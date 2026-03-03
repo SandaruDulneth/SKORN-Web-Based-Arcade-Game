@@ -1,26 +1,359 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-top: #f4ecda;
+  --bg-bottom: #d6e8f8;
+  --surface: #fffdf7;
+  --surface-2: #f7eed8;
+  --text-main: #1c2a38;
+  --text-soft: #385068;
+  --border: #2f4e6e;
+  --accent: #ffca35;
+  --accent-2: #8ac6ff;
+  --shadow: #11263a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  --bg-top: #05080f;
+  --bg-bottom: #0a0f1a;
+  --surface: #0d1117;
+  --surface-2: #161b22;
+  --text-main: #c9d1d9;
+  --text-soft: #8b949e;
+  --border: #2f3843;
+  --accent: #f2cc60;
+  --accent-2: #58a6ff;
+  --shadow: #010409;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-main);
+  font-family: var(--font-body), monospace;
+  letter-spacing: 0.4px;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+h1,
+h2,
+h3,
+.logo-text,
+.nav-link,
+.pixel-btn,
+.chip,
+th {
+  font-family: var(--font-pixel), monospace;
+  letter-spacing: 1px;
+}
+
+p,
+li,
+td,
+label,
+a {
+  font-size: 1.35rem;
+}
+
+.app-root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 2px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(5px);
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.coin {
+  color: var(--accent);
+  font-size: 1.4rem;
+  text-shadow: 1px 1px 0 var(--shadow);
+}
+
+.logo-text {
+  font-size: 0.86rem;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.nav-link {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.68rem;
+  padding: 0.5rem 0.72rem;
+  border: 2px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pixel-panel,
+.pixel-card {
+  border: 2px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--border) 65%, transparent) inset,
+    3px 3px 0 var(--shadow);
+}
+
+.pixel-panel {
+  padding: 1rem;
+}
+
+.hero-panel {
+  min-height: 200px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-2) 14%, var(--surface)), var(--surface));
+}
+
+.eyebrow {
+  color: var(--text-soft);
+  margin: 0 0 0.8rem;
+}
+
+h1 {
+  font-size: clamp(1.4rem, 2vw + 1rem, 2rem);
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1rem, 1.2vw + 0.8rem, 1.2rem);
+  margin: 0;
+}
+
+p {
+  margin: 0.55rem 0 0;
+  color: var(--text-soft);
+  line-height: 1.3;
+}
+
+.card-grid,
+.stat-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.menu-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.menu-btn {
+  min-width: 220px;
+  min-height: 72px;
+  padding: 0.7rem 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.menu-btn small {
+  font-family: var(--font-body), monospace;
+  letter-spacing: 0.4px;
+  font-size: 1rem;
+}
+
+.pixel-card {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  background: var(--accent);
+  color: #11161f;
+  padding: 0.5rem 0.72rem;
+  font-size: 0.65rem;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.pixel-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.pixel-btn.ghost {
+  background: var(--surface-2);
+  color: var(--text-main);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.chip {
+  display: inline-flex;
+  width: fit-content;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.58rem;
+  padding: 0.3rem 0.58rem;
+}
+
+.chip.active {
+  background: var(--accent);
+  color: #11161f;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.pixel-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pixel-table th,
+.pixel-table td {
+  border: 2px solid var(--border);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.pixel-table td {
+  font-size: 1.15rem;
+}
+
+.profile-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.avatar {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  box-shadow: 3px 3px 0 var(--shadow);
+  font-family: var(--font-pixel), monospace;
+}
+
+.stat-number {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.score-list {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.score-list li {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.45rem;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .main-header {
+    padding: 0.75rem;
+  }
+
+  .logo-text {
+    font-size: 0.72rem;
+  }
+
+  .nav-link,
+  .pixel-btn,
+  .chip {
+    font-size: 0.56rem;
+  }
+
+  p,
+  li,
+  td,
+  label,
+  a {
+    font-size: 1.1rem;
+  }
+
+  .score-list li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menu-row {
+    flex-direction: column;
+  }
+
+  .menu-btn {
+    min-width: 100%;
+  }
 }

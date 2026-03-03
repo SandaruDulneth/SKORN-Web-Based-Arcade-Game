@@ -1,0 +1,51 @@
+import { Press_Start_2P, VT323 } from "next/font/google";
+import BackgroundFX from "@/components/BackgroundFX";
+import MainNav from "@/components/MainNav";
+import "./globals.css";
+
+const pressStart = Press_Start_2P({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-pixel",
+});
+
+const vt323 = VT323({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-body",
+});
+
+export const metadata = {
+  title: "Game",
+  description: "Pixel-style web game foundation UI",
+};
+
+const themeInitScript = `
+(function () {
+  try {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+`;
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className={`${pressStart.variable} ${vt323.variable}`}>
+        <BackgroundFX />
+        <div className="app-root">
+          <MainNav />
+          <main className="page-wrap">{children}</main>
+        </div>
+      </body>
+    </html>
+  );
+}
