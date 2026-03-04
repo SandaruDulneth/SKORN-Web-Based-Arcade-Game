@@ -25,14 +25,19 @@ export default function HomePage() {
   return (
     <div className="stack">
       <section className="pixel-panel">
-      
         <h1 className="text-center p-5">Game Menu</h1>
-        
       </section>
 
-      <section className="flex flex-col items-center pt-10 m-10" aria-label="Game menu">
+      <section
+        className="flex flex-col items-center pt-10 m-10"
+        aria-label="Game menu"
+      >
         {sections.map((section) => (
-          <Link className="pixel-btn menu-btn m-10  " href={section.href} key={section.title}>
+          <Link
+            className="pixel-btn menu-btn m-10  "
+            href={section.href}
+            key={section.title}
+          >
             <span className="text-lg p-3">{section.title}</span>
           </Link>
         ))}

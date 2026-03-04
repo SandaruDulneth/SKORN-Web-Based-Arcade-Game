@@ -1,4 +1,5 @@
 import { Press_Start_2P, VT323 } from "next/font/google";
+import Script from "next/script";
 import BackgroundFX from "@/components/BackgroundFX";
 import MainNav from "@/components/MainNav";
 import "./globals.css";
@@ -37,7 +38,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
       </head>
       <body className={`${pressStart.variable} ${vt323.variable}`}>
         <BackgroundFX />

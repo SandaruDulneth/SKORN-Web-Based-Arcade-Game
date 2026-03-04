@@ -35,7 +35,7 @@ export default function BackgroundFX() {
       patternDensity={0.86}
       speed={1.95}
       enableRipples
-      rippleSpeed={.41}
+      rippleSpeed={0.41}
       rippleThickness={0.7}
       transparent
       edgeFade={0.11}

@@ -148,8 +148,11 @@ a {
 
 .hero-panel {
   min-height: 200px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--accent-2) 14%, var(--surface)), var(--surface));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-2) 14%, var(--surface)),
+    var(--surface)
+  );
 }
 
 .eyebrow {
@@ -259,6 +262,572 @@ p {
   overflow-x: auto;
 }
 
+/* ═══════════════════════════════════════════
+   SHOOTER GAME STYLES
+   ═══════════════════════════════════════════ */
+
+.shooter-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.shooter-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.shooter-arena {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 520px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #123b35;
+  background:
+    radial-gradient(circle at 20% 12%, rgb(128 220 128 / 22%), transparent 38%),
+    radial-gradient(circle at 85% 80%, rgb(140 255 160 / 16%), transparent 30%),
+    linear-gradient(180deg, #2d7736, #1f5f31 55%, #1c4f2c);
+  cursor: crosshair;
+  outline: none;
+  appearance: none;
+  text-align: left;
+  transition: filter 0.5s ease;
+}
+
+.shooter-arena.arena-gameover {
+  filter: grayscale(0.6) brightness(0.5);
+  cursor: default;
+}
+
+.shooter-arena:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 70%, transparent);
+}
+
+/* ─── Overlay & beam ─── */
+.asg-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgb(110 220 130 / 22%), rgb(36 110 64 / 42%)),
+    repeating-linear-gradient(
+      0deg,
+      rgb(0 0 0 / 0%) 0,
+      rgb(0 0 0 / 0%) 3px,
+      rgb(18 56 40 / 22%) 4px
+    );
+}
+
+.asg-beam {
+  position: absolute;
+  transform: translate(-50%, 0);
+  width: min(95%, 680px);
+  height: calc(100% - 30px);
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  background: rgb(36 139 110 / 20%);
+  border: 6px solid rgb(26 95 86 / 70%);
+  border-top: 0;
+  pointer-events: none;
+}
+
+/* ─── Crosshair ─── */
+.asg-crosshair {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  border: 4px solid #0e3a33;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.asg-crosshair::before,
+.asg-crosshair::after,
+.asg-crosshair span::before,
+.asg-crosshair span::after {
+  content: "";
+  position: absolute;
+  background: #0e3a33;
+}
+
+.asg-crosshair::before,
+.asg-crosshair::after {
+  width: 14px;
+  height: 4px;
+}
+
+.asg-crosshair::before {
+  left: -12px;
+}
+
+.asg-crosshair::after {
+  right: -12px;
+}
+
+.asg-crosshair span::before,
+.asg-crosshair span::after {
+  width: 4px;
+  height: 14px;
+}
+
+.asg-crosshair span::before {
+  top: -12px;
+}
+
+.asg-crosshair span::after {
+  bottom: -12px;
+}
+
+.asg-crosshair.locked {
+  border-color: #8b2020;
+  opacity: 0.7;
+}
+
+/* ─── Shot Flash ─── */
+.shot-flash {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 255 200 / 90%) 0%,
+    rgb(255 200 80 / 60%) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 6;
+  animation: shotFlash 0.2s ease-out forwards;
+}
+
+@keyframes shotFlash {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* ─── Asteroids ─── */
+.asteroid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 44% 56% 50% 54%;
+  background:
+    radial-gradient(circle at 35% 30%, #7f9780 0, #3a5c45 45%, #1f3929 72%),
+    radial-gradient(circle at 70% 68%, rgb(33 71 49 / 55%), transparent 55%);
+  box-shadow:
+    inset -6px -9px 0 rgb(13 35 23 / 35%),
+    0 2px 0 rgb(16 43 31 / 66%);
+  pointer-events: none;
+}
+
+.asteroid::before {
+  content: "";
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  top: 18%;
+  left: 20%;
+  border-radius: 50%;
+  background: rgb(11 30 19 / 40%);
+}
+
+.asteroid.exploding {
+  background:
+    radial-gradient(
+      circle at center,
+      #ffffcc 0,
+      #ffaa44 30%,
+      #ff4400 55%,
+      rgb(57 193 167 / 0%) 72%
+    );
+  box-shadow:
+    0 0 30px #ff6600,
+    0 0 60px rgb(255 100 0 / 50%);
+  border-radius: 50%;
+  animation: asteroidExplode 0.35s ease-out forwards;
+}
+
+.asteroid.exploding::before {
+  display: none;
+}
+
+@keyframes asteroidExplode {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ─── Arena footer score ─── */
+.arena-footer {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.75rem;
+  color: #f2f8f2;
+  font-size: 2rem;
+  text-shadow:
+    -2px 0 #0d1e13,
+    0 2px #0d1e13,
+    2px 0 #0d1e13,
+    0 -2px #0d1e13;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ─── Game Over Overlay ─── */
+.arena-gameover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgb(40 0 0 / 60%);
+  z-index: 10;
+  pointer-events: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.gameover-text {
+  font-family: var(--font-pixel), monospace;
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: #ff4444;
+  text-shadow:
+    0 0 20px #ff0000,
+    0 0 40px rgb(255 0 0 / 50%),
+    -3px 0 #000,
+    0 3px #000,
+    3px 0 #000,
+    0 -3px #000;
+  letter-spacing: 6px;
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+.gameover-score {
+  font-family: var(--font-pixel), monospace;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  color: #ffcc44;
+  text-shadow:
+    -2px 0 #000,
+    0 2px #000,
+    2px 0 #000,
+    0 -2px #000;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 20px #ff0000,
+      0 0 40px rgb(255 0 0 / 50%),
+      -3px 0 #000,
+      0 3px #000,
+      3px 0 #000,
+      0 -3px #000;
+  }
+  50% {
+    text-shadow:
+      0 0 40px #ff4444,
+      0 0 80px rgb(255 0 0 / 70%),
+      -3px 0 #000,
+      0 3px #000,
+      3px 0 #000,
+      0 -3px #000;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ─── Heart Puzzle Modal Popup ─── */
+.puzzle-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.25s ease-out;
+}
+
+.puzzle-modal {
+  position: relative;
+  width: 92vw;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  padding: 0;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  animation: modalPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ─── XP-style title bar ─── */
+.puzzle-modal-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.5rem 0.35rem 0.8rem;
+  background: linear-gradient(180deg, #3a7bd5 0%, #1b4f9e 45%, #163f82 100%);
+  border-bottom: 2px solid #0d2d5e;
+  border-radius: 2px 2px 0 0;
+  gap: 0.5rem;
+}
+
+.puzzle-modal-title {
+  font-size: 0.82rem;
+  margin: 0;
+  color: #fff;
+  text-shadow: 1px 1px 0 #0004;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+/* ─── XP close button ─── */
+.xp-close-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #e88b6a 0%, #d1503a 40%, #c1382a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  image-rendering: pixelated;
+  transition: filter 0.1s;
+}
+
+.xp-close-btn:hover {
+  background: linear-gradient(180deg, #f09a7a 0%, #e05a42 40%, #d14030 100%);
+  filter: brightness(1.1);
+}
+
+.xp-close-btn:active {
+  background: linear-gradient(180deg, #a83020 0%, #8b2218 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.4),
+    0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.xp-close-x {
+  font-size: 14px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 1px 1px 0 #0005;
+  line-height: 1;
+  display: block;
+}
+
+.puzzle-question {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: center;
+  margin: 0.6rem 0;
+}
+
+.puzzle-modal-msg {
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-soft);
+  margin: 0.4rem 0;
+}
+
+.puzzle-modal-input {
+  width: 100%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 1.1rem;
+  padding: 0.7rem 0.8rem;
+  font-family: var(--font-pixel), monospace;
+  letter-spacing: 2px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.puzzle-modal-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.heart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+
+.claim-btn {
+  background: #44cc66 !important;
+  color: #fff !important;
+  font-size: 0.72rem !important;
+  padding: 0.6rem 1rem !important;
+}
+
+.claim-btn:hover {
+  background: #3ab85a !important;
+}
+
+.claim-btn:disabled {
+  background: #666 !important;
+  cursor: not-allowed;
+}
+
+/* ─── Puzzle Image / iFrame ─── */
+.puzzle-image-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+}
+
+.puzzle-image {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 4px;
+}
+
+/* ─── Loading Spinner ─── */
+.puzzle-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 2rem;
+}
+
+/* ─── Modal body spacing overrides (after base rules) ─── */
+.puzzle-modal .puzzle-loading,
+.puzzle-modal .puzzle-image-wrap,
+.puzzle-modal .puzzle-question,
+.puzzle-modal .puzzle-modal-msg,
+.puzzle-modal .heart-actions {
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+}
+
+.puzzle-modal .puzzle-loading {
+  padding-top: 1.2rem;
+}
+
+.puzzle-modal .puzzle-image-wrap {
+  margin-top: 1rem;
+}
+
+.puzzle-modal .heart-actions {
+  padding-bottom: 1.4rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Chip warning / danger states ─── */
+.chip.warning {
+  background: #ffcc44;
+  color: #332200;
+  animation: chipPulse 0.6s ease-in-out infinite;
+}
+
+.chip.danger {
+  background: #ff4444;
+  color: #fff;
+  animation: chipPulse 0.4s ease-in-out infinite;
+}
+
+@keyframes chipPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ─── Game Over Panel ─── */
+.gameover-panel {
+  background: color-mix(in srgb, var(--surface) 90%, #ffe0e0);
+  border-left: 4px solid #ff4444;
+  animation: slideDown 0.4s ease-out;
+}
+
+.gameover-stats strong {
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+.restart-btn {
+  background: #ff6644 !important;
+  color: #fff !important;
+  font-size: 0.75rem !important;
+  padding: 0.7rem 1.2rem !important;
+}
+
+.restart-btn:hover {
+  background: #e55533 !important;
+}
+
+/* ═══════════════════════════════════════════
+   NON-GAME STYLES
+   ═══════════════════════════════════════════ */
+
 .pixel-table {
   width: 100%;
   border-collapse: collapse;
@@ -356,4 +925,5 @@ p {
   .menu-btn {
     min-width: 100%;
   }
+
 }
