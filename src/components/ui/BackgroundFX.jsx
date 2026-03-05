@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PixelBlast from "@/components/PixelBlast";
+import PixelBlast from "@/components/ui/PixelBlast";
 
 export default function BackgroundFX() {
   const [pixelColor, setPixelColor] = useState("#2d4054");

@@ -26,6 +26,7 @@ export default function AsteroidShooterGame() {
   const rafRef = useRef(0);
   const lastTimeRef = useRef(0);
   const spawnTimerRef = useRef(0);
+  const scoreSubmittedRef = useRef(false);
 
   const [arenaSize, setArenaSize] = useState({ width: 800, height: 520 });
   const [crosshair, setCrosshair] = useState({ x: 400, y: 110 });
@@ -245,6 +246,23 @@ export default function AsteroidShooterGame() {
     };
   }, [outOfAmmo, gameOver]); // puzzleState read via ref to avoid cleanup race
 
+  /* ─── submit score for logged-in users (optional) ─── */
+  useEffect(() => {
+    if (!gameOver) return;
+    if (destroyed <= 0) return;
+    if (scoreSubmittedRef.current) return;
+
+    scoreSubmittedRef.current = true;
+
+    fetch("/api/leaderboard/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ score: destroyed }),
+    }).catch(() => {
+      // Ignore failures: users can play without authentication.
+    });
+  }, [gameOver, destroyed]);
+
   /* ─── claim reward (correct = ammo, wrong = game over) ─── */
   const claimReward = useCallback(async () => {
     if (!puzzleAnswer.trim()) {
@@ -296,6 +314,7 @@ export default function AsteroidShooterGame() {
     setPuzzleState("idle");
     setGameOver(false);
     setShotFlash(null);
+    scoreSubmittedRef.current = false;
   }, []);
 
   const hudLabel = useMemo(() => {

@@ -10,9 +10,12 @@
     "format": "biome format --write"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.575.0",
+    "mongodb": "^6.21.0",
     "next": "16.1.6",
     "postprocessing": "^6.38.3",
     "radix-ui": "^1.4.3",

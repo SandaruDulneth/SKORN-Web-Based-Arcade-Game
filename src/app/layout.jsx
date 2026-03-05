@@ -1,7 +1,7 @@
 import { Press_Start_2P, VT323 } from "next/font/google";
 import Script from "next/script";
-import BackgroundFX from "@/components/BackgroundFX";
-import MainNav from "@/components/MainNav";
+import BackgroundFX from "@/components/ui/BackgroundFX";
+import MainNav from "@/components/ui/MainNav";
 import "./globals.css";
 
 const pressStart = Press_Start_2P({

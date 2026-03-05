@@ -1,45 +1,54 @@
-const leaderboardRows = [
-  { rank: 1, player: "NovaByte", score: 18520, wins: 52 },
-  { rank: 2, player: "PixelRogue", score: 17280, wins: 48 },
-  { rank: 3, player: "HeatKnight", score: 16340, wins: 44 },
-  { rank: 4, player: "VortexRune", score: 15120, wins: 40 },
-  { rank: 5, player: "SkyCoder", score: 14600, wins: 38 },
-];
+import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { getUserFromCookies } from "@/lib/auth/serverAuth";
+import { listLeaderboard } from "@/lib/auth/users";
 
-export default function LeaderboardPage() {
+export default async function LeaderboardPage() {
+  const cookieStore = await cookies();
+  const currentUser = await getUserFromCookies(cookieStore);
+
+  if (!currentUser) {
+    redirect("/auth/signin?next=/leaderboard");
+  }
+
+  const rows = await listLeaderboard(25);
+
   return (
     <div className="stack">
       <section className="pixel-panel">
         <p className="eyebrow">SEASON STANDINGS</p>
         <h1>Leaderboard</h1>
-        <p>Static UI for now. Replace with HeatGame API rankings later.</p>
+        <p>Only signed-in players can view rankings.</p>
       </section>
 
       <section className="pixel-panel">
-        <div className="chip-row">
-          <span className="chip active">Global</span>
-          <span className="chip">Weekly</span>
-          <span className="chip">Friends</span>
-        </div>
         <div className="table-wrap">
           <table className="pixel-table">
             <thead>
               <tr>
                 <th>Rank</th>
                 <th>Player</th>
-                <th>Score</th>
-                <th>Wins</th>
+                <th>Best Score</th>
+                <th>Games</th>
+                <th>Total Score</th>
               </tr>
             </thead>
             <tbody>
-              {leaderboardRows.map((row) => (
-                <tr key={row.player}>
-                  <td>#{row.rank}</td>
-                  <td>{row.player}</td>
-                  <td>{row.score.toLocaleString()}</td>
-                  <td>{row.wins}</td>
+              {rows.length === 0 ? (
+                <tr>
+                  <td colSpan={5}>No scores yet. Play a game first.</td>
                 </tr>
-              ))}
+              ) : (
+                rows.map((row, index) => (
+                  <tr key={row.id}>
+                    <td>#{index + 1}</td>
+                    <td>{row.name}</td>
+                    <td>{row.stats.bestScore.toLocaleString()}</td>
+                    <td>{row.stats.gamesPlayed}</td>
+                    <td>{row.stats.totalScore.toLocaleString()}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

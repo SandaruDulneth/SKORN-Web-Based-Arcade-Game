@@ -1,48 +1,48 @@
-const recentMatches = [
-  { id: "M-201", mode: "Arena", score: 980, result: "Win" },
-  { id: "M-200", mode: "Duel", score: 760, result: "Win" },
-  { id: "M-199", mode: "Arena", score: 520, result: "Loss" },
-];
+import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import LogoutButton from "@/components/ui/LogoutButton";
+import { getUserFromCookies } from "@/lib/auth/serverAuth";
 
-export default function ProfilePage() {
+export default async function ProfilePage() {
+  const cookieStore = await cookies();
+  const currentUser = await getUserFromCookies(cookieStore);
+
+  if (!currentUser) {
+    redirect("/auth/signin?next=/profile");
+  }
+
   return (
     <div className="stack">
       <section className="pixel-panel profile-head">
-        <div className="avatar">PX</div>
+        <div className="avatar">{currentUser.name.slice(0, 2).toUpperCase()}</div>
         <div>
           <p className="eyebrow">PLAYER PROFILE</p>
-          <h1>Pixel Hero</h1>
-          <p>Level 18 Explorer • Ready for HeatGame API sync.</p>
+          <h1>{currentUser.name}</h1>
+          <p>{currentUser.email}</p>
         </div>
       </section>
 
       <section className="stat-grid">
         <article className="pixel-card stat-card">
+          <h2>Best Score</h2>
+          <p className="stat-number">{currentUser.stats.bestScore.toLocaleString()}</p>
+        </article>
+        <article className="pixel-card stat-card">
           <h2>Total Score</h2>
-          <p className="stat-number">24,860</p>
+          <p className="stat-number">{currentUser.stats.totalScore.toLocaleString()}</p>
         </article>
         <article className="pixel-card stat-card">
-          <h2>Win Rate</h2>
-          <p className="stat-number">68%</p>
-        </article>
-        <article className="pixel-card stat-card">
-          <h2>Matches</h2>
-          <p className="stat-number">143</p>
+          <h2>Games Played</h2>
+          <p className="stat-number">{currentUser.stats.gamesPlayed}</p>
         </article>
       </section>
 
       <section className="pixel-panel">
-        <h2>Recent Scores</h2>
-        <ul className="score-list">
-          {recentMatches.map((match) => (
-            <li key={match.id}>
-              <span>{match.id}</span>
-              <span>{match.mode}</span>
-              <span>{match.score}</span>
-              <span>{match.result}</span>
-            </li>
-          ))}
-        </ul>
+        <h2>Account</h2>
+        <p>Signed in and ready to compete on the leaderboard.</p>
+        <div className="profile-actions">
+          <LogoutButton />
+        </div>
       </section>
     </div>
   );

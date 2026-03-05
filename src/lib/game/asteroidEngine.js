@@ -31,9 +31,9 @@ export function asteroidStyle(asteroid) {
     height: `${asteroid.size}px`,
     transform: `translate(${asteroid.x - asteroid.size / 2}px, ${asteroid.y - asteroid.size / 2
       }px) rotate(${asteroid.rotation}deg) scale(${explodeScale})`,
-    opacity: asteroid.exploding ? 0 : 1,
+    opacity: 1,
     transition: asteroid.exploding
-      ? "transform 0.35s ease-out, opacity 0.35s ease-out"
+      ? "transform 0.95s ease-out, opacity 0.25s ease-out"
       : "none",
     pointerEvents: "none",
   };
