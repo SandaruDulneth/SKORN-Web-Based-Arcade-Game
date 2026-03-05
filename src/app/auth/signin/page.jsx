@@ -1,9 +1,10 @@
 import AuthForm from "@/components/ui/AuthForm";
+import AuthModalShell from "@/components/ui/AuthModalShell";
 
 export default function SignInPage() {
   return (
-    <div className="stack">
+    <AuthModalShell>
       <AuthForm mode="signin" />
-    </div>
+    </AuthModalShell>
   );
 }

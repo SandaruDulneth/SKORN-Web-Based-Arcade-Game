@@ -45,6 +45,23 @@ export async function findUserByEmail(email) {
   return user;
 }
 
+export async function findUserByIdentifier(identifier) {
+  const users = await getUsersCollection();
+  const input = String(identifier || "").trim();
+  if (!input) return null;
+
+  if (input.includes("@")) {
+    return users.findOne({ email: normalizeEmail(input) });
+  }
+
+  return users.findOne({
+    name: {
+      $regex: `^${input.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
+      $options: "i",
+    },
+  });
+}
+
 export async function findUserById(userId) {
   if (!userId || !ObjectId.isValid(userId)) {
     return null;

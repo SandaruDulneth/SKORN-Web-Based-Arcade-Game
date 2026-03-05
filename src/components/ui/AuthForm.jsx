@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { toast } from "@/lib/toast";
 
 export default function AuthForm({ mode }) {
   const isSignUp = mode === "signup";
@@ -46,31 +47,55 @@ export default function AuthForm({ mode }) {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        setMessage(data?.message || "Authentication failed.");
+        const errorMessage = data?.message || "Authentication failed.";
+        setMessage(errorMessage);
+        toast({
+          title: "Authentication Error",
+          description: errorMessage,
+          variant: "destructive",
+        });
         return;
       }
+
+      toast({
+        title: isSignUp ? "Account Created" : "Signed In",
+        description: isSignUp
+          ? "Your account was created successfully."
+          : "Welcome back.",
+      });
 
       router.push(nextPath);
       router.refresh();
     } catch (error) {
-      setMessage(error.message || "Network error. Try again.");
+      const errorMessage = error.message || "Network error. Try again.";
+      setMessage(errorMessage);
+      toast({
+        title: "Network Error",
+        description: errorMessage,
+        variant: "destructive",
+      });
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <section className="pixel-panel auth-panel">
-      <p className="eyebrow">{isSignUp ? "CREATE ACCOUNT" : "WELCOME BACK"}</p>
+    <section className="auth-modal-card">
+      <div className="auth-logo-slot">
+        <span className="auth-logo-dot" />
+        <span>LOGO</span>
+      </div>
+      <p className="eyebrow auth-eyebrow">{isSignUp ? "CREATE ACCOUNT" : "WELCOME BACK"}</p>
       <h1>{isSignUp ? "Sign Up" : "Sign In"}</h1>
       <form className="auth-form" onSubmit={handleSubmit}>
         {isSignUp && (
           <label className="field">
-            <span>Name</span>
+            <span>Username</span>
             <input
               autoComplete="name"
               className="field-input"
               onChange={(event) => setName(event.target.value)}
+              placeholder="Choose a username"
               required
               type="text"
               value={name}
@@ -79,13 +104,14 @@ export default function AuthForm({ mode }) {
         )}
 
         <label className="field">
-          <span>Email</span>
+          <span>{isSignUp ? "Email" : "Username / Email"}</span>
           <input
-            autoComplete="email"
+            autoComplete={isSignUp ? "email" : "username"}
             className="field-input"
             onChange={(event) => setEmail(event.target.value)}
+            placeholder={isSignUp ? "m@example.com" : "Enter username or email"}
             required
-            type="email"
+            type={isSignUp ? "email" : "text"}
             value={email}
           />
         </label>
@@ -97,6 +123,7 @@ export default function AuthForm({ mode }) {
             className="field-input"
             minLength={6}
             onChange={(event) => setPassword(event.target.value)}
+            placeholder="Enter password"
             required
             type="password"
             value={password}
@@ -105,14 +132,14 @@ export default function AuthForm({ mode }) {
 
         {message && <p className="auth-message">{message}</p>}
 
-        <button className="pixel-btn" disabled={submitting} type="submit">
+        <button className="auth-submit-btn" disabled={submitting} type="submit">
           {submitting
             ? isSignUp
               ? "CREATING..."
               : "SIGNING IN..."
             : isSignUp
-              ? "CREATE ACCOUNT"
-              : "SIGN IN"}
+              ? "SIGN UP"
+              : "LOG IN"}
         </button>
       </form>
 

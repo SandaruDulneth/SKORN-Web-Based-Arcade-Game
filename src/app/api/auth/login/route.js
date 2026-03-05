@@ -3,14 +3,14 @@ import { AUTH_COOKIE_NAME } from "@/lib/auth/constants";
 import { signAuthToken } from "@/lib/auth/jwt";
 import { verifyPassword } from "@/lib/auth/password";
 import { getAuthCookieOptions } from "@/lib/auth/serverAuth";
-import { findUserByEmail, mapUserDocument } from "@/lib/auth/users";
+import { findUserByIdentifier, mapUserDocument } from "@/lib/auth/users";
 
 function validateLoginInput({ email, password }) {
-  const normalizedEmail = String(email || "").trim().toLowerCase();
+  const identifier = String(email || "").trim();
   const rawPassword = String(password || "");
 
-  if (!normalizedEmail.includes("@")) {
-    return { valid: false, message: "Enter a valid email address." };
+  if (!identifier) {
+    return { valid: false, message: "Enter username or email." };
   }
 
   if (!rawPassword) {
@@ -20,7 +20,7 @@ function validateLoginInput({ email, password }) {
   return {
     valid: true,
     data: {
-      email: normalizedEmail,
+      identifier,
       password: rawPassword,
     },
   };
@@ -40,8 +40,8 @@ export async function POST(request) {
     return NextResponse.json({ message: validation.message }, { status: 400 });
   }
 
-  const { email, password } = validation.data;
-  const user = await findUserByEmail(email);
+  const { identifier, password } = validation.data;
+  const user = await findUserByIdentifier(identifier);
 
   if (!user) {
     return NextResponse.json({ message: "Invalid email or password." }, { status: 401 });
