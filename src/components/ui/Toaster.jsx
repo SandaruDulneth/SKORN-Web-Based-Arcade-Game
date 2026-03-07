@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { APP_TOAST_EVENT } from "@/lib/toast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { APP_TOAST_EVENT } from "@/lib/toast";
 
 function makeToastId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -23,13 +23,17 @@ export default function Toaster() {
           id,
           title: String(payload.title || "Notice"),
           description: String(payload.description || ""),
-          variant: payload.variant === "destructive" ? "destructive" : "default",
+          variant:
+            payload.variant === "destructive" ? "destructive" : "default",
         },
       ]);
 
-      window.setTimeout(() => {
-        setItems((current) => current.filter((item) => item.id !== id));
-      }, Math.max(1200, duration));
+      window.setTimeout(
+        () => {
+          setItems((current) => current.filter((item) => item.id !== id));
+        },
+        Math.max(1200, duration),
+      );
     }
 
     window.addEventListener(APP_TOAST_EVENT, onToast);
@@ -46,9 +50,11 @@ export default function Toaster() {
           variant={item.variant}
           className="toaster-item border-2 shadow-[3px_3px_0_var(--shadow)]"
         >
-          <AlertTitle>{item.title}</AlertTitle>
+          <AlertTitle className="toaster-title">{item.title}</AlertTitle>
           {item.description ? (
-            <AlertDescription>{item.description}</AlertDescription>
+            <AlertDescription className="toaster-description">
+              {item.description}
+            </AlertDescription>
           ) : null}
         </Alert>
       ))}

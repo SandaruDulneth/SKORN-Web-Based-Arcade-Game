@@ -12,12 +12,18 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ message: "Invalid JSON body." }, { status: 400 });
+    return NextResponse.json(
+      { message: "Invalid JSON body." },
+      { status: 400 },
+    );
   }
 
   const score = Math.floor(Number(body?.score) || 0);
   if (!Number.isFinite(score) || score < 0) {
-    return NextResponse.json({ message: "Score must be a non-negative number." }, { status: 400 });
+    return NextResponse.json(
+      { message: "Score must be a non-negative number." },
+      { status: 400 },
+    );
   }
 
   const updatedUser = await updateUserScore({ userId: currentUser.id, score });

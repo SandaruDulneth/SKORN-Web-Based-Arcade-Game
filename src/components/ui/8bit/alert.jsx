@@ -1,10 +1,10 @@
 import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
 import {
   Alert as ShadcnAlert,
   AlertDescription as ShadcnAlertDescription,
   AlertTitle as ShadcnAlertTitle,
 } from "@/components/ui/alert";
+import { cn } from "@/lib/utils";
 
 export const alertVariants = cva("", {
   variants: {

@@ -10,7 +10,10 @@ async function getUsersCollection() {
   const collection = db.collection(COLLECTION_NAME);
 
   if (!indexesReadyPromise) {
-    indexesReadyPromise = collection.createIndex({ email: 1 }, { unique: true });
+    indexesReadyPromise = collection.createIndex(
+      { email: 1 },
+      { unique: true },
+    );
   }
 
   await indexesReadyPromise;
@@ -18,7 +21,9 @@ async function getUsersCollection() {
 }
 
 function normalizeEmail(email) {
-  return String(email || "").trim().toLowerCase();
+  return String(email || "")
+    .trim()
+    .toLowerCase();
 }
 
 function mapUserDocument(doc) {
@@ -101,26 +106,23 @@ export async function updateUserScore({ userId, score }) {
   const numericScore = Math.max(0, Math.floor(Number(score) || 0));
   const users = await getUsersCollection();
 
-  await users.updateOne(
-    { _id: new ObjectId(userId) },
-    [
-      {
-        $set: {
-          "stats.lastScore": numericScore,
-          "stats.totalScore": {
-            $add: [{ $ifNull: ["$stats.totalScore", 0] }, numericScore],
-          },
-          "stats.gamesPlayed": {
-            $add: [{ $ifNull: ["$stats.gamesPlayed", 0] }, 1],
-          },
-          "stats.bestScore": {
-            $max: [{ $ifNull: ["$stats.bestScore", 0] }, numericScore],
-          },
-          updatedAt: new Date(),
+  await users.updateOne({ _id: new ObjectId(userId) }, [
+    {
+      $set: {
+        "stats.lastScore": numericScore,
+        "stats.totalScore": {
+          $add: [{ $ifNull: ["$stats.totalScore", 0] }, numericScore],
         },
+        "stats.gamesPlayed": {
+          $add: [{ $ifNull: ["$stats.gamesPlayed", 0] }, 1],
+        },
+        "stats.bestScore": {
+          $max: [{ $ifNull: ["$stats.bestScore", 0] }, numericScore],
+        },
+        updatedAt: new Date(),
       },
-    ],
-  );
+    },
+  ]);
 
   const updated = await users.findOne({ _id: new ObjectId(userId) });
   return mapUserDocument(updated);

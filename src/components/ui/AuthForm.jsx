@@ -85,7 +85,9 @@ export default function AuthForm({ mode }) {
         <span className="auth-logo-dot" />
         <span>LOGO</span>
       </div>
-      <p className="eyebrow auth-eyebrow">{isSignUp ? "CREATE ACCOUNT" : "WELCOME BACK"}</p>
+      <p className="eyebrow auth-eyebrow">
+        {isSignUp ? "CREATE ACCOUNT" : "WELCOME BACK"}
+      </p>
       <h1>{isSignUp ? "Sign Up" : "Sign In"}</h1>
       <form className="auth-form" onSubmit={handleSubmit}>
         {isSignUp && (

@@ -38,7 +38,7 @@ export default function BackgroundFX() {
       rippleSpeed={0.41}
       rippleThickness={0.7}
       transparent
-      edgeFade={0.11}
+      edgeFade={0.07}
     />
   );
 }

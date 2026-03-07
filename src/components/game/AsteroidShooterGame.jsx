@@ -236,7 +236,7 @@ export default function AsteroidShooterGame() {
           image: "",
         });
         setPuzzleMessage(
-          `⚠️ API Error: ${err.message || "Could not connect to Heart service"}. Attempting fallback...`
+          `⚠️ API Error: ${err.message || "Could not connect to Heart service"}. Attempting fallback...`,
         );
         setPuzzleState("ready");
       });
@@ -329,7 +329,9 @@ export default function AsteroidShooterGame() {
       <header className="shooter-header">
         <div className="chip-row">
           <span className="chip active">💥 Destroyed: {destroyed}</span>
-          <span className={`chip ${bullets <= 3 && bullets > 0 ? "warning" : ""} ${bullets <= 0 ? "danger" : ""}`}>
+          <span
+            className={`chip ${bullets <= 3 && bullets > 0 ? "warning" : ""} ${bullets <= 0 ? "danger" : ""}`}
+          >
             🔫 Bullets: {bullets}
           </span>
           <span className="chip">{hudLabel}</span>
@@ -407,7 +409,9 @@ export default function AsteroidShooterGame() {
         <div className="puzzle-modal-overlay">
           <aside className="puzzle-modal">
             <div className="puzzle-modal-titlebar">
-              <h2 className="puzzle-modal-title">⚠️ Ammo Empty — Solve to Reload!</h2>
+              <h2 className="puzzle-modal-title">
+                ⚠️ Ammo Empty — Solve to Reload!
+              </h2>
               <button
                 className="xp-close-btn"
                 onClick={restartRound}
@@ -459,11 +463,15 @@ export default function AsteroidShooterGame() {
 
               <button
                 className="pixel-btn claim-btn"
-                disabled={puzzleState === "claiming" || puzzleState === "loading"}
+                disabled={
+                  puzzleState === "claiming" || puzzleState === "loading"
+                }
                 onClick={claimReward}
                 type="button"
               >
-                {puzzleState === "claiming" ? "⏳ VERIFYING..." : "✅ SUBMIT ANSWER"}
+                {puzzleState === "claiming"
+                  ? "⏳ VERIFYING..."
+                  : "✅ SUBMIT ANSWER"}
               </button>
             </div>
           </aside>
@@ -475,10 +483,15 @@ export default function AsteroidShooterGame() {
         <aside className="pixel-card gameover-panel">
           <h2>💀 Game Over</h2>
           <p className="gameover-stats">
-            You destroyed <strong>{destroyed}</strong> asteroid{destroyed !== 1 ? "s" : ""} before running out of ammo.
+            You destroyed <strong>{destroyed}</strong> asteroid
+            {destroyed !== 1 ? "s" : ""} before running out of ammo.
           </p>
           <p>{puzzleMessage}</p>
-          <button className="pixel-btn restart-btn" onClick={restartRound} type="button">
+          <button
+            className="pixel-btn restart-btn"
+            onClick={restartRound}
+            type="button"
+          >
             🔄 PLAY AGAIN
           </button>
         </aside>

@@ -32,7 +32,10 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ message: "Invalid JSON body." }, { status: 400 });
+    return NextResponse.json(
+      { message: "Invalid JSON body." },
+      { status: 400 },
+    );
   }
 
   const validation = validateLoginInput(body || {});
@@ -44,12 +47,18 @@ export async function POST(request) {
   const user = await findUserByIdentifier(identifier);
 
   if (!user) {
-    return NextResponse.json({ message: "Invalid email or password." }, { status: 401 });
+    return NextResponse.json(
+      { message: "Invalid email or password." },
+      { status: 401 },
+    );
   }
 
   const validPassword = await verifyPassword(password, user.passwordHash);
   if (!validPassword) {
-    return NextResponse.json({ message: "Invalid email or password." }, { status: 401 });
+    return NextResponse.json(
+      { message: "Invalid email or password." },
+      { status: 401 },
+    );
   }
 
   const safeUser = mapUserDocument(user);

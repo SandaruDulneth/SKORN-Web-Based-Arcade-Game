@@ -7,7 +7,9 @@ import { createUser, findUserByEmail } from "@/lib/auth/users";
 
 function validateRegisterInput({ name, email, password }) {
   const trimmedName = String(name || "").trim();
-  const normalizedEmail = String(email || "").trim().toLowerCase();
+  const normalizedEmail = String(email || "")
+    .trim()
+    .toLowerCase();
   const rawPassword = String(password || "");
 
   if (trimmedName.length < 2) {
@@ -38,7 +40,10 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ message: "Invalid JSON body." }, { status: 400 });
+    return NextResponse.json(
+      { message: "Invalid JSON body." },
+      { status: 400 },
+    );
   }
 
   const validation = validateRegisterInput(body || {});

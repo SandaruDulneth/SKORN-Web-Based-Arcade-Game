@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import LogoutButton from "@/components/ui/LogoutButton";
 import { getUserFromCookies } from "@/lib/auth/serverAuth";
 
@@ -14,7 +14,9 @@ export default async function ProfilePage() {
   return (
     <div className="stack">
       <section className="pixel-panel profile-head">
-        <div className="avatar">{currentUser.name.slice(0, 2).toUpperCase()}</div>
+        <div className="avatar">
+          {currentUser.name.slice(0, 2).toUpperCase()}
+        </div>
         <div>
           <p className="eyebrow">PLAYER PROFILE</p>
           <h1>{currentUser.name}</h1>
@@ -25,11 +27,15 @@ export default async function ProfilePage() {
       <section className="stat-grid">
         <article className="pixel-card stat-card">
           <h2>Best Score</h2>
-          <p className="stat-number">{currentUser.stats.bestScore.toLocaleString()}</p>
+          <p className="stat-number">
+            {currentUser.stats.bestScore.toLocaleString()}
+          </p>
         </article>
         <article className="pixel-card stat-card">
           <h2>Total Score</h2>
-          <p className="stat-number">{currentUser.stats.totalScore.toLocaleString()}</p>
+          <p className="stat-number">
+            {currentUser.stats.totalScore.toLocaleString()}
+          </p>
         </article>
         <article className="pixel-card stat-card">
           <h2>Games Played</h2>

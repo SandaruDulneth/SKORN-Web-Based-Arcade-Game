@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { getUserFromCookies } from "@/lib/auth/serverAuth";
 import { listLeaderboard } from "@/lib/auth/users";
@@ -7,10 +6,6 @@ export default async function LeaderboardPage() {
   const cookieStore = await cookies();
   const currentUser = await getUserFromCookies(cookieStore);
 
-  if (!currentUser) {
-    redirect("/auth/signin?next=/leaderboard");
-  }
-
   const rows = await listLeaderboard(25);
 
   return (
@@ -18,7 +13,11 @@ export default async function LeaderboardPage() {
       <section className="pixel-panel">
         <p className="eyebrow">SEASON STANDINGS</p>
         <h1>Leaderboard</h1>
-        <p>Only signed-in players can view rankings.</p>
+        <p>
+          {currentUser
+            ? "Track top players and your best score."
+            : "Public leaderboard. Sign in to post scores under your profile."}
+        </p>
       </section>
 
       <section className="pixel-panel">
