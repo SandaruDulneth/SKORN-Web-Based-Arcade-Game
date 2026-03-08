@@ -90,6 +90,18 @@ a {
   min-height: 100vh;
 }
 
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+[data-theme="dark"] .noise-overlay {
+  opacity: 0.22;
+}
+
 .main-header {
   position: sticky;
   top: 0;
@@ -350,6 +362,31 @@ p {
   font-family: var(--font-body), monospace;
   letter-spacing: 0.4px;
   font-size: 1rem;
+}
+
+.home-title-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 2.2rem 0 1.2rem;
+}
+
+.home-title-shuffle {
+  margin: 0;
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: var(--font-pixel), monospace;
+  font-size: clamp(3.8rem, 13vw, 9.2rem);
+  line-height: 0.95;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-shadow:
+    0 3px 0 color-mix(in srgb, var(--accent) 46%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent-2) 56%, transparent),
+    0 8px 28px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .pixel-card {

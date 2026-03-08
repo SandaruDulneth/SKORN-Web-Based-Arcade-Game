@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Shuffle from "@/components/ui/Shuffle";
 
 const sections = [
   {
@@ -24,9 +25,14 @@ const sections = [
 export default function HomePage() {
   return (
     <div className="stack">
-      <section className="pixel-panel">
-        <h1 className="text-center p-5">Game Menu</h1>
-      </section>
+      <div className="home-title-wrap">
+        <Shuffle
+          className="home-title-shuffle"
+          tag="h1"
+          text="SKORN"
+          triggerOnHover
+        />
+      </div>
 
       <section
         className="flex flex-col items-center pt-10 m-10"

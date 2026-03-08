@@ -2,6 +2,7 @@ import { Press_Start_2P, VT323 } from "next/font/google";
 import Script from "next/script";
 import BackgroundFX from "@/components/ui/BackgroundFX";
 import MainNav from "@/components/ui/MainNav";
+import Noise from "@/components/ui/Noise";
 import Toaster from "@/components/ui/Toaster";
 import "./globals.css";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className={`${pressStart.variable} ${vt323.variable}`}>
         <BackgroundFX />
+        <Noise patternAlpha={14} patternRefreshInterval={3} />
         <div className="app-root">
           <MainNav />
           <main className="page-wrap">{children}</main>
