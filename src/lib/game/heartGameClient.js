@@ -66,8 +66,7 @@ export async function claimHeartPuzzleReward({ answer, sessionId }) {
       const payload = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        // Return error as a value instead of throwing, so Next.js dev
-        // overlay doesn't treat wrong answers as unhandled exceptions.
+        
         return {
           success: false,
           message: payload.message || "Puzzle answer could not be verified.",
