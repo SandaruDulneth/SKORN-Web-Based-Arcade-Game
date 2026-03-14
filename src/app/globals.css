@@ -264,6 +264,12 @@ a {
   padding: 1.55rem 1rem 2rem;
 }
 
+.page-wrap:has(.game-page-layout) {
+  max-width: none;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
 .stack {
   display: flex;
   flex-direction: column;
@@ -368,7 +374,7 @@ p {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 1rem 1rem 3rem;
+  padding: 5rem 1rem 3rem;
 }
 
 .play-btn {
@@ -723,18 +729,41 @@ p {
 
 .game-page-layout {
   display: grid;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 1rem;
   align-items: start;
+  width: 100%;
+  max-width: none;
+  margin: 0 -0.5rem;
 }
 
-.game-objective-panel {
+.game-description-panel {
   position: sticky;
   top: 5.5rem;
 }
 
+.game-description-card {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  padding: 1rem 0.95rem;
+}
+
+.game-description-panel p {
+  margin: 0 0 0.9rem;
+}
+
+.game-description-panel p:last-child {
+  margin-bottom: 0;
+}
+
 .game-stage-wrap {
   min-width: 0;
+  width: 100%;
+}
+
+.game-stage-wrap .shooter-shell {
+  width: 100%;
 }
 
 .shooter-header {
@@ -1392,9 +1421,17 @@ p {
 
   .game-page-layout {
     grid-template-columns: 1fr;
+    width: 100%;
+    margin: 0;
   }
 
-  .game-objective-panel {
+  .page-wrap:has(.game-page-layout) {
+    padding-left: 5.75rem;
+    padding-right: 5.75rem;
+  }
+
+  .game-description-panel {
     position: static;
+    padding: 0;
   }
 }
