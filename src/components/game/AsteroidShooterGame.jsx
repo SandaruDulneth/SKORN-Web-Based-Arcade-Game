@@ -19,7 +19,7 @@ function nextAsteroidId(counterRef) {
   return counterRef.current;
 }
 
-export default function AsteroidShooterGame() {
+export default function AsteroidShooterGame({ onStatsChange }) {
   const arenaRef = useRef(null);
   const asteroidsRef = useRef([]);
   const idCounterRef = useRef(0);
@@ -323,17 +323,15 @@ export default function AsteroidShooterGame() {
     return "ACTIVE";
   }, [gameOver, gameplayLocked]);
 
+  useEffect(() => {
+    onStatsChange?.({ bullets, destroyed });
+  }, [bullets, destroyed, onStatsChange]);
+
   return (
     <section className="pixel-panel shooter-shell">
       {/* ─── HUD ─── */}
       <header className="shooter-header">
         <div className="chip-row">
-          <span className="chip active">💥 Destroyed: {destroyed}</span>
-          <span
-            className={`chip ${bullets <= 3 && bullets > 0 ? "warning" : ""} ${bullets <= 0 ? "danger" : ""}`}
-          >
-            🔫 Bullets: {bullets}
-          </span>
           <span className="chip">{hudLabel}</span>
         </div>
         <button
@@ -363,16 +361,6 @@ export default function AsteroidShooterGame() {
           }}
         />
 
-        <div
-          className={`asg-crosshair ${gameplayLocked ? "locked" : ""}`}
-          style={{
-            left: `${crosshair.x}px`,
-            top: `${crosshair.y}px`,
-          }}
-        >
-          <span />
-        </div>
-
         {/* Shot flash effect */}
         {shotFlash && (
           <div
@@ -401,7 +389,15 @@ export default function AsteroidShooterGame() {
           </div>
         )}
 
-        <footer className="arena-footer">Destroyed: {destroyed}</footer>
+        <footer className="arena-footer">
+          <img
+            alt=""
+            aria-hidden="true"
+            className="arena-footer-icon"
+            src="/explode.png"
+          />
+          <span>{destroyed}</span>
+        </footer>
       </button>
 
       {/* ─── Heart Puzzle Modal Popup ─── */}

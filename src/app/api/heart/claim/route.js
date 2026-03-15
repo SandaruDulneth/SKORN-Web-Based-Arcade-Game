@@ -8,14 +8,13 @@ import {
 const DEFAULT_BULLET_REWARD = 6;
 const MAX_ATTEMPTS = 3;
 
-function computeBulletReward(carrots) {
+function computeBulletReward() {
   const configured = Number(process.env.HEART_BULLET_REWARD);
   if (Number.isFinite(configured) && configured > 0) {
     return Math.floor(configured);
   }
 
-  const carrotBonus = Number.isFinite(Number(carrots)) ? Number(carrots) : 0;
-  return Math.max(DEFAULT_BULLET_REWARD, 4 + carrotBonus);
+  return DEFAULT_BULLET_REWARD;
 }
 
 export async function POST(request) {
@@ -49,10 +48,8 @@ export async function POST(request) {
   }
 
   if (answer === session.solution) {
-    const solved = consumeHeartSession(sessionId);
-    const bulletsAwarded = computeBulletReward(
-      solved?.carrots ?? session.carrots,
-    );
+    consumeHeartSession(sessionId);
+    const bulletsAwarded = computeBulletReward();
 
     return NextResponse.json(
       {

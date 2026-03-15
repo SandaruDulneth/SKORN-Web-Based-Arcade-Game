@@ -201,6 +201,22 @@ a {
   background: var(--accent);
 }
 
+.target-cursor-root {
+  color: #fff;
+}
+
+.target-cursor-dot {
+  background: currentColor;
+}
+
+.target-cursor-corner {
+  border-color: currentColor;
+}
+
+[data-theme="light"] .target-cursor-root {
+  color: #11161f;
+}
+
 .logo-wrap {
   display: flex;
   align-items: center;
@@ -378,21 +394,26 @@ p {
 }
 
 .play-btn {
-  min-width: min(100%, 420px);
-  min-height: 140px;
-  padding: 1.2rem 2rem;
+  min-width: min(100%, 360px);
+  min-height: 82px;
+  padding: 0.9rem 2rem 1rem;
   align-items: center;
   justify-content: center;
-  border-width: 3px;
-  background: linear-gradient(180deg, #2bc4ff 0%, #1687d9 100%);
+  border: 3px solid #b57a00;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffd84d 0%, #ffc91f 100%);
+  color: #3a2500;
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--surface) 45%, transparent) inset,
-    6px 6px 0 var(--shadow);
+    0 2px 0 #ffe694 inset,
+    0 -3px 0 #d69b00 inset,
+    0 5px 0 #8f5e00;
 }
 
 .play-btn-label {
-  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
   line-height: 1;
+  letter-spacing: 0.05em;
+  transform: translateY(1px);
 }
 
 .home-title-wrap {
@@ -449,8 +470,9 @@ p {
 
 .play-btn:hover {
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--surface) 45%, transparent) inset,
-    4px 4px 0 var(--shadow);
+    0 2px 0 #ffe694 inset,
+    0 -3px 0 #d69b00 inset,
+    0 4px 0 #8f5e00;
 }
 
 .pixel-btn.ghost {
@@ -695,6 +717,7 @@ p {
 .chip-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.7rem;
 }
@@ -706,6 +729,23 @@ p {
   background: var(--surface-2);
   font-size: 0.72rem;
   padding: 0.3rem 0.58rem;
+}
+
+.hud-chip {
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.hud-chip-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.hud-chip-value {
+  line-height: 1;
 }
 
 .chip.active {
@@ -746,7 +786,7 @@ p {
   color: var(--text-soft);
   font-size: 0.92rem;
   line-height: 1.55;
-  padding: 1rem 0.95rem;
+  padding: 1.1rem 1rem;
 }
 
 .game-description-panel p {
@@ -755,6 +795,50 @@ p {
 
 .game-description-panel p:last-child {
   margin-bottom: 0;
+}
+
+.game-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.game-kpi-card {
+  border: 2px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--border) 45%, transparent) inset,
+    3px 3px 0 var(--shadow);
+  padding: 0.95rem 1rem;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.game-kpi-card-accent {
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+}
+
+.game-kpi-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text-main);
+  font-family: var(--font-pixel), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.game-kpi-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
 }
 
 .game-stage-wrap {
@@ -829,60 +913,6 @@ p {
 }
 
 /* ─── Crosshair ─── */
-.asg-crosshair {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  transform: translate(-50%, -50%);
-  border: 4px solid #0e3a33;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.asg-crosshair::before,
-.asg-crosshair::after,
-.asg-crosshair span::before,
-.asg-crosshair span::after {
-  content: "";
-  position: absolute;
-  background: #0e3a33;
-}
-
-.asg-crosshair::before,
-.asg-crosshair::after {
-  width: 14px;
-  height: 4px;
-}
-
-.asg-crosshair::before {
-  left: -12px;
-}
-
-.asg-crosshair::after {
-  right: -12px;
-}
-
-.asg-crosshair span::before,
-.asg-crosshair span::after {
-  width: 4px;
-  height: 14px;
-}
-
-.asg-crosshair span::before {
-  top: -12px;
-}
-
-.asg-crosshair span::after {
-  bottom: -12px;
-}
-
-.asg-crosshair.locked {
-  border-color: #8b2020;
-  opacity: 0.7;
-}
-
 /* ─── Shot Flash ─── */
 .shot-flash {
   position: absolute;
@@ -961,6 +991,9 @@ p {
   position: absolute;
   left: 1rem;
   bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: #f2f8f2;
   font-size: 2rem;
   text-shadow:
@@ -970,6 +1003,13 @@ p {
     0 -2px #0d1e13;
   z-index: 4;
   pointer-events: none;
+}
+
+.arena-footer-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 /* ─── Game Over Overlay ─── */

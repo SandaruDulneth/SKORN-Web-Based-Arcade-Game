@@ -3,6 +3,7 @@ import Script from "next/script";
 import BackgroundFX from "@/components/ui/BackgroundFX";
 import MainNav from "@/components/ui/MainNav";
 import Noise from "@/components/ui/Noise";
+import TargetCursor from "@/components/ui/TargetCursor";
 import Toaster from "@/components/ui/Toaster";
 import "./globals.css";
 
@@ -47,6 +48,11 @@ export default function RootLayout({ children }) {
       <body className={`${pressStart.variable} ${vt323.variable}`}>
         <BackgroundFX />
         <Noise patternAlpha={14} patternRefreshInterval={3} />
+        <TargetCursor
+          targetSelector={'a, button:not(.shooter-arena), [role="button"], input, select, textarea'}
+          spinDuration={1.6}
+          hoverDuration={0.14}
+        />
         <div className="app-root">
           <MainNav />
           <main className="page-wrap">{children}</main>
