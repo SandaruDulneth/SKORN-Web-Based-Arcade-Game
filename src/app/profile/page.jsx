@@ -18,7 +18,7 @@ export default async function ProfilePage() {
           {currentUser.name.slice(0, 2).toUpperCase()}
         </div>
         <div>
-          <p className="eyebrow">PLAYER PROFILE</p>
+          <p className="eyebrow">PLAYER'S PROFILE</p>
           <h1>{currentUser.name}</h1>
           <p>{currentUser.email}</p>
         </div>
