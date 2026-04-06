@@ -22,6 +22,11 @@ const vt323 = VT323({
 export const metadata = {
   title: "Game",
   description: "Pixel-style web game foundation UI",
+  icons: {
+    icon: "/Asteroid.webp",
+    shortcut: "/Asteroid.webp",
+    apple: "/Asteroid.webp",
+  },
 };
 
 const themeInitScript = `
