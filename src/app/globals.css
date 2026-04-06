@@ -1373,6 +1373,122 @@ p {
   font-size: 1.15rem;
 }
 
+.leaderboard-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.podium-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 186px;
+  padding: 1rem;
+  border: 2px solid var(--border);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--border) 35%, transparent) inset,
+    3px 3px 0 var(--shadow);
+}
+
+.podium-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -18% -32% auto;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 18%);
+}
+
+.podium-gold {
+  background: linear-gradient(180deg, #fff3b2 0%, #ffd45d 100%);
+  color: #493100;
+}
+
+.podium-silver {
+  background: linear-gradient(180deg, #eef4ff 0%, #c9d4e5 100%);
+  color: #243344;
+}
+
+.podium-bronze {
+  background: linear-gradient(180deg, #ffd7b8 0%, #d88b55 100%);
+  color: #41210b;
+}
+
+.podium-rank,
+.podium-label,
+.podium-score {
+  position: relative;
+  z-index: 1;
+}
+
+.podium-rank {
+  display: inline-flex;
+  margin-bottom: 0.55rem;
+  padding: 0.28rem 0.55rem;
+  border: 2px solid currentColor;
+  font-family: var(--font-pixel), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  background: rgb(255 255 255 / 28%);
+}
+
+.podium-label {
+  margin: 0;
+  color: inherit;
+  opacity: 0.78;
+  font-size: 0.95rem;
+}
+
+.podium-player {
+  margin-top: 0.35rem;
+  color: inherit;
+  font-size: clamp(1.15rem, 1.4vw + 0.9rem, 1.5rem);
+}
+
+.podium-score {
+  margin-top: 0.45rem;
+  color: inherit;
+  font-family: var(--font-pixel), monospace;
+  font-size: 1.05rem;
+}
+
+.podium-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  opacity: 0.88;
+}
+
+.leaderboard-table thead th {
+  background: color-mix(in srgb, var(--surface-2) 86%, var(--accent-2) 14%);
+}
+
+.leaderboard-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.leaderboard-table tbody tr:hover {
+  background: color-mix(in srgb, var(--surface-2) 76%, var(--accent-2) 24%);
+}
+
+.leader-row-1 {
+  background: color-mix(in srgb, #ffd45d 24%, var(--surface));
+}
+
+.leader-row-2 {
+  background: color-mix(in srgb, #d9e2f0 28%, var(--surface));
+}
+
+.leader-row-3 {
+  background: color-mix(in srgb, #e9aa7d 24%, var(--surface));
+}
+
 .profile-head {
   display: flex;
   gap: 1rem;
@@ -1421,6 +1537,14 @@ p {
 }
 
 @media (max-width: 720px) {
+  .leaderboard-podium {
+    grid-template-columns: 1fr;
+  }
+
+  .podium-card {
+    min-height: auto;
+  }
+
   .main-header {
     padding: 0.75rem;
   }
