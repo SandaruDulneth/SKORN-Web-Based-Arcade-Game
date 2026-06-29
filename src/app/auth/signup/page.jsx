@@ -1,10 +1,13 @@
+import { Suspense } from "react";
 import AuthForm from "@/components/ui/AuthForm";
 import AuthModalShell from "@/components/ui/AuthModalShell";
 
 export default function SignUpPage() {
   return (
     <AuthModalShell>
-      <AuthForm mode="signup" />
+      <Suspense fallback={null}>
+        <AuthForm mode="signup" />
+      </Suspense>
     </AuthModalShell>
   );
 }
